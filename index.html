@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shop Billing & Stock</title><link rel="stylesheet" href="css/style.css">
+</head>
+<body class="login-page">
+  <main class="login-card">
+    <div class="brand-mark">SB</div><p class="eyebrow">SHOP MANAGEMENT</p>
+    <h1>Welcome back</h1><p class="muted">Sign in to continue to your workspace.</p>
+    <form id="login-form">
+      <label>Email address<input id="email" type="email" placeholder="Enter your email" required></label>
+      <label>Password<input id="password" type="password" placeholder="Enter your password" required></label>
+      <p id="login-error" class="error"></p><button class="btn primary full" type="submit">Sign in</button>
+    </form>
+    <div class="demo-box"><b>Demo accounts</b><br>Owner: owner@shop.com / owner123<br>Cashier: cashier1@shop.com / cash123</div>
+  </main>
+  <script src="js/storage.js"></script><script src="js/auth.js"></script><script>
+    document.getElementById('login-form').addEventListener('submit', async e => {
+      e.preventDefault();
+      const result = await login(document.getElementById('email').value.trim(), document.getElementById('password').value);
+      document.getElementById('login-error').textContent = result.error || '';
+      if (result.user) location.href = result.user.role === 'owner' ? 'products.html' : 'billing.html';
+    });
+  </script>
+</body></html>
